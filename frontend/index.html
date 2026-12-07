@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATM Banking</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">✦</span><div><b>NovaBank</b><small>ATM SERVICES</small></div></div>
+    <div class="nav-label">MENU</div>
+    <button class="nav active" data-page="overview">▦ <span>Overview</span></button>
+    <button class="nav" data-page="deposit">＋ <span>Deposit</span></button>
+    <button class="nav" data-page="withdraw">↗ <span>Withdraw</span></button>
+    <button class="nav" data-page="transfer">⇄ <span>Transfer</span></button>
+    <button class="nav" data-page="history">◷ <span>Transactions</span></button>
+    <div class="sidebar-bottom"><small>SECURE ATM PORTAL</small><button id="logout" class="logout">↪ Log out</button></div>
+  </aside>
+  <main class="main">
+    <header><div><small class="eyebrow">PERSONAL BANKING</small><h1 id="pageTitle">Good day<span id="userName"></span></h1></div><div class="avatar" id="avatar">U</div></header>
+    <section id="loginPanel" class="login-card">
+      <div class="login-art"><div class="orb"></div><span>✦</span><h2>Banking made<br>simple.</h2><p>Secure access to your money, anytime.</p></div>
+      <form id="loginForm" class="login-form"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to your account</h2>
+        <label>Account number<input id="accountNumber" placeholder="e.g. 1001" required></label>
+        <label>ATM PIN<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" required></label>
+        <button class="primary full">Sign in securely <span>→</span></button><p class="hint">Demo: Account 1001 · PIN 1234</p><p id="loginMsg" class="message"></p>
+      </form>
+    </section>
+    <section id="appPanel" hidden>
+      <div class="balance-card"><div><span>AVAILABLE BALANCE</span><h2 id="balance">Rs. 0.00</h2><small>Account balance</small></div><div class="balance-mark">✦</div></div>
+      <div class="content-grid">
+        <section class="panel" id="actionPanel"><div class="panel-head"><div><small class="eyebrow">YOUR ACCOUNT</small><h2 id="actionTitle">Account overview</h2></div></div>
+          <div id="overviewContent" class="overview"><div class="quick"><button data-page="deposit">＋<span>Deposit</span></button><button data-page="withdraw">↗<span>Withdraw</span></button><button data-page="transfer">⇄<span>Transfer</span></button></div><p class="muted">Choose an action from the menu to manage your account.</p></div>
+          <form id="transactionForm" hidden>
+            <label id="amountLabel">Amount (Rs.)<input id="amount" type="number" min="1" step="0.01" placeholder="Enter amount" required></label>
+            <label id="receiverLabel" hidden>Receiver account number<input id="receiver" placeholder="e.g. 1002"></label>
+            <button class="primary">Confirm transaction <span>→</span></button><p id="txMsg" class="message"></p>
+          </form>
+        </section>
+        <section class="panel"><div class="panel-head"><div><small class="eyebrow">RECENT ACTIVITY</small><h2>Recent transactions</h2></div><button class="text-btn" data-page="history">View all →</button></div><div id="recentList" class="transactions"><p class="muted">No transactions yet.</p></div></section>
+      </div>
+    </section>
+    <footer>© 2026 NovaBank · Educational ATM project</footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
